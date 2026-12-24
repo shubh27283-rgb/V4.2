@@ -1,0 +1,33 @@
+/* Chronicle & Quill — v4.1.1 Design Tokens (drop-in, load AFTER styles-revamp.css)
+   Maps the v4.1.1 spec token block onto your existing variable names so every
+   current rule picks it up without edits. Adjust per-theme overrides below. */
+:root{
+  /* Surface hierarchy */
+  --canvas:#F3EFE7; --sheet:#FAF8F3; --elevated:#FFFFFF; --muted-bg:#EAE4D8;
+  /* Ink hierarchy (WCAG AA+) */
+  --ink:#14161A; --ink-2:#4A5160; --ink-3:#747C8E;
+  /* Hairlines replace heavy shadows */
+  --hair:rgba(20,22,26,.08); --rule:rgba(20,22,26,.13); --border-strong:rgba(20,22,26,.24);
+  /* Rationed accents */
+  --accent:#1D4ED8; --accent-hover:#1E40AF; --accent-soft:rgba(29,78,216,.09);
+  --amber:#B45309; --amber-soft:rgba(180,83,9,.10);
+  /* Status */
+  --ok:#15803D; --ok-soft:rgba(21,128,61,.10); --warn:#B45309; --warn-soft:rgba(180,83,9,.10); --bad:#B91C1C; --bad-soft:rgba(185,28,28,.10);
+  /* Typography */
+  --serif:'Newsreader','Fraunces',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+  --text-xs:.75rem; --text-sm:.8125rem; --text-base:.9375rem; --text-prose:1.0625rem;
+  --text-lg:1.25rem; --text-xl:1.625rem; --text-2xl:clamp(1.85rem,2.6vw,2.35rem);
+  /* Spacing 4/8 grid */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px;
+  /* Radii + motion */
+  --r-sm:6px; --r-md:8px; --r-lg:12px; --r-full:999px;
+  --ease:cubic-bezier(.2,.8,.2,1); --dur-fast:140ms; --dur-base:220ms;
+  --shadow-sm:0 1px 2px rgba(20,22,26,.04);
+  --shadow-pop:0 8px 24px rgba(18,23,33,.12),0 2px 6px rgba(18,23,33,.06);
+  /* Numerics never jitter */
+  font-variant-numeric:tabular-nums;
+}
+.mono, .pal-item .sub, .stat-num, .tabular, time { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important;transition-duration:.01ms!important} }
