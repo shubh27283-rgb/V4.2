@@ -1,0 +1,1203 @@
+
+/* ============================================================
+   Chronicle & Quill — REVAMP LAYER  (load after styles.css)
+   Adds: seasonal token sets, five depth planes, tactile paper,
+   glass popovers, penguin/Santa accents, landing page.
+   Nothing here removes existing rules — it only layers on top.
+   ============================================================ */
+
+/* ── SEASON TOKENS ─────────────────────────────────────────
+   data-season is set on <html> by season.js before first paint.
+   christmas → spruce / cranberry / candlelight
+   newyear   → obsidian / champagne gold / starlight
+   ---------------------------------------------------------- */
+:root{
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.34'/></svg>");
+  --grain-op:.05;
+  --bevel:inset 0 1px 0 rgba(255,255,255,.72);
+  --bevel-dark:inset 0 1px 0 rgba(255,255,255,.045);
+  --glass:rgba(252,251,247,.72);
+  --glass-brd:rgba(31,29,26,.10);
+  --blur:16px;
+  --season-glow:transparent;
+  --measure:68ch;
+}
+
+/* Christmas window — through 25 December */
+html[data-season="christmas"]{
+  --canvas:#0A1A12; --sheet:#0F2419; --elevated:#153024; --muted-bg:#0D2016;
+  --overlay:rgba(2,10,7,.68);
+  --ink:#F4F1E6; --ink-2:#AFC4B2; --ink-3:#7E9787;
+  --accent:#C8322F; --accent-soft:rgba(200,50,47,.16);
+  --ok:#5FA97A; --warn:#E4C46A; --bad:#D9534F;
+  --rule:#1E4230; --hair:rgba(244,241,230,.11);
+  --paper-line:rgba(244,241,230,.055);
+  --paper-dot:rgba(244,241,230,.09);
+  --glass:rgba(15,36,25,.62);
+  --glass-brd:rgba(228,196,106,.20);
+  --season-glow:radial-gradient(120% 70% at 50% -10%, rgba(228,196,106,.14), transparent 62%);
+  --grain-op:.055;
+  --bevel:inset 0 1px 0 rgba(228,196,106,.16);
+  --bevel-dark:inset 0 1px 0 rgba(228,196,106,.10);
+  --xmas-gold:#E4C46A; --xmas-pine:#0A1A12; --xmas-holly:#2E6B45; --xmas-berry:#C8322F;
+}
+/* New Year window — from 26 December */
+html[data-season="newyear"]{
+  --canvas:#08090D; --sheet:#101319; --elevated:#171B23; --muted-bg:#0D1016;
+  --overlay:rgba(0,0,0,.72);
+  --ink:#F0EBE0; --ink-2:#9AA1AC; --ink-3:#6B7280;
+  --accent:#D9B978; --accent-soft:rgba(217,185,120,.14);
+  --ok:#7FA98A; --warn:#D9B978; --bad:#C97A66;
+  --rule:#232833; --hair:rgba(240,235,224,.10);
+  --paper-line:rgba(240,235,224,.05);
+  --paper-dot:rgba(240,235,224,.085);
+  --glass:rgba(16,19,25,.60);
+  --glass-brd:rgba(217,185,120,.22);
+  --season-glow:radial-gradient(130% 80% at 50% -12%, rgba(217,185,120,.16), transparent 60%);
+  --grain-op:.06;
+  --bevel:inset 0 1px 0 rgba(217,185,120,.18);
+  --bevel-dark:inset 0 1px 0 rgba(217,185,120,.10);
+  --ny-champagne:#D9B978; --ny-obsidian:#08090D; --ny-starlight:#EDE6D6;
+}
+/* Neutral seasons keep the everyday paper */
+html[data-season="neutral"]{ --season-glow:transparent; }
+
+/* ── PLANE 0 · AMBIENT CANVAS ─────────────────────────────── */
+body{ position:relative; }
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:var(--grain); background-size:140px 140px;
+  opacity:var(--grain-op); mix-blend-mode:overlay;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:var(--season-glow); opacity:.9; transition:opacity .5s var(--ease);
+}
+.shell,.rail,.drawer,.tabbar,.inspector{ position:relative; z-index:1; }
+
+/* ── PLANE 1 · STRUCTURAL RAILS ───────────────────────────── */
+.rail,.drawer,.topbar,.tabbar,.inspector{
+  background:linear-gradient(180deg, color-mix(in srgb, var(--elevated) 92%, transparent), var(--elevated)) !important;
+  border-color:var(--hair) !important;
+}
+.rail{ box-shadow:1px 0 0 var(--hair), var(--bevel-dark); }
+.topbar{ box-shadow:0 1px 0 var(--hair), var(--bevel-dark); backdrop-filter:blur(10px); }
+.tabbar{ box-shadow:0 -1px 0 var(--hair), var(--bevel-dark); }
+
+/* ── PLANE 2 · WRITING SHEET ──────────────────────────────── */
+.sheet,.cal-card,.settings-card,.prompt-card,.stat-card,.habit-card,.milestone,
+.journal-list,.admin-list,.profile-hero,.theme-card{
+  box-shadow:var(--shadow), var(--bevel) !important;
+  border-color:var(--hair) !important;
+}
+.sheet{
+  position:relative;
+  max-width:calc(var(--measure) + 8rem);
+  margin-inline:auto;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.028), transparent 120px);
+}
+.sheet::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background-image:var(--grain); background-size:140px 140px; opacity:calc(var(--grain-op) * 1.4);
+  mix-blend-mode:overlay;
+}
+.editor,.title-field{ max-width:var(--measure); margin-inline:auto; }
+.editor{ line-height:1.78; }
+
+/* ── PLANE 3 · GLASS POPOVERS ─────────────────────────────── */
+.palette-box,.modal-box,.toast,.countdown-pill,.save-pill,.insp-onthisday{
+  background:var(--glass) !important;
+  border:1px solid var(--glass-brd) !important;
+  backdrop-filter:blur(var(--blur)) saturate(1.25);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.25);
+  box-shadow:var(--shadow-lg), var(--bevel) !important;
+}
+@supports not (backdrop-filter:blur(2px)){
+  .palette-box,.modal-box,.toast,.countdown-pill,.save-pill{ background:var(--elevated) !important; }
+}
+@media (prefers-reduced-transparency:reduce){
+  .palette-box,.modal-box,.toast,.countdown-pill,.save-pill{ background:var(--elevated) !important; backdrop-filter:none; }
+}
+
+/* ── PLANE 4 · SEASONAL ACCENTS ───────────────────────────── */
+/* Santa cap sits on the penguin sprite; the sprite itself is drawn
+   as an inline SVG so it stays crisp at every DPR. */
+.penguin{
+  width:74px; height:74px; pointer-events:auto; cursor:pointer;
+  transform-origin:60% 88%;
+  transition:transform .5s var(--ease);
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.34));
+  will-change:transform;
+}
+.penguin:hover,.penguin:focus-visible{ transform:rotate(-4deg) translateX(-3px) scale(1.04); }
+.penguin:active{ transform:rotate(3deg) scale(.97); }
+.penguin--peek{ position:absolute; right:18px; bottom:-6px; width:64px; height:64px; }
+.penguin--corner{ position:fixed; right:22px; bottom:84px; z-index:40; }
+.penguin--empty{ position:relative; margin:0 auto 6px; display:block; }
+@media (max-width:640px){
+  .penguin--corner{ display:none; }         /* mobile cap: max 2 sprites */
+  .penguin--peek{ width:54px; height:54px; right:10px; }
+}
+/* Damped wobble, triggered by .wobble for ~700ms */
+@keyframes cq-wobble{
+  0%{transform:rotate(0) translateX(0)}
+  18%{transform:rotate(-4deg) translateX(-3px)}
+  38%{transform:rotate(3.2deg) translateX(2px)}
+  58%{transform:rotate(-2.2deg) translateX(-1px)}
+  78%{transform:rotate(1.2deg) translateX(1px)}
+  100%{transform:rotate(0) translateX(0)}
+}
+.penguin.wobble{ animation:cq-wobble .72s var(--ease); }
+.penguin svg{ width:100%; height:100%; display:block; overflow:visible; }
+
+/* Seasonal badge in the top bar */
+.season-badge{
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.28rem .62rem; border-radius:999px; font-size:.72rem; font-weight:600;
+  letter-spacing:.04em; text-transform:uppercase;
+  border:1px solid var(--glass-brd); background:var(--accent-soft); color:var(--ink);
+}
+.season-badge .sb-dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); }
+
+/* New Year starlight — a second, calmer particle layer */
+#starLayer{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.star{
+  position:absolute; width:2px; height:2px; border-radius:50%;
+  background:var(--ny-starlight,#EDE6D6);
+  animation:cq-twinkle 4.6s ease-in-out infinite;
+}
+@keyframes cq-twinkle{ 0%,100%{opacity:.12;transform:scale(.7)} 50%{opacity:.85;transform:scale(1.25)} }
+
+/* ── LANDING PAGE ─────────────────────────────────────────── */
+.landing{ display:none; }
+html[data-landing="on"] .landing{ display:block; }
+html[data-landing="on"] #app,
+html[data-landing="on"] #authScreen{ display:none !important; }
+
+.land-nav{
+  position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:1rem;
+  padding:.85rem clamp(1rem,4vw,3rem);
+  background:var(--glass); border-bottom:1px solid var(--glass-brd);
+  backdrop-filter:blur(var(--blur)) saturate(1.2);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.2);
+}
+.land-brand{ display:flex; align-items:center; gap:.6rem; font-family:var(--serif); font-size:1.06rem; font-weight:600; color:var(--ink); }
+.land-brand svg{ width:24px; height:24px; color:var(--accent); }
+.land-nav-spacer{ flex:1; }
+.land-nav .btn{ white-space:nowrap; }
+
+.land-hero{
+  position:relative; display:grid; gap:clamp(2rem,5vw,4rem);
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  align-items:center; padding:clamp(2.5rem,7vw,6rem) clamp(1rem,4vw,3rem) clamp(2rem,5vw,4rem);
+  max-width:1240px; margin-inline:auto;
+}
+@media (max-width:900px){ .land-hero{ grid-template-columns:1fr; padding-top:2rem; } }
+
+.land-eyebrow{
+  display:inline-flex; align-items:center; gap:.5rem; font-size:.74rem; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-2); margin-bottom:1rem;
+}
+.land-title{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.02em;
+  font-size:clamp(2.3rem,5.4vw,4rem); line-height:1.04; color:var(--ink); margin-bottom:1.1rem;
+}
+.land-title em{ font-style:italic; color:var(--accent); }
+.land-lede{ font-size:clamp(1rem,1.5vw,1.14rem); line-height:1.7; color:var(--ink-2); max-width:52ch; margin-bottom:1.6rem; }
+.land-cta{ display:flex; flex-wrap:wrap; gap:.7rem; margin-bottom:1.4rem; }
+.land-proof{ display:flex; flex-wrap:wrap; gap:1.1rem; font-size:.82rem; color:var(--ink-3); }
+.land-proof span{ display:inline-flex; align-items:center; gap:.35rem; }
+
+/* Staggered specimen card stack */
+.stack{ position:relative; display:grid; place-items:center; min-height:360px; }
+.specimen{
+  position:absolute; width:min(340px,86%); border-radius:var(--r-lg);
+  background:var(--sheet); border:1px solid var(--hair);
+  box-shadow:var(--shadow-lg), var(--bevel); padding:1.15rem 1.25rem;
+  transition:transform .6s var(--ease), box-shadow .6s var(--ease);
+}
+.specimen h4{ font-family:var(--serif); font-size:1rem; color:var(--ink); margin-bottom:.45rem; }
+.specimen p{ font-size:.83rem; line-height:1.65; color:var(--ink-2); }
+.specimen .sp-meta{ display:block; margin-top:.7rem; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); }
+.specimen--1{ transform:rotate(-6.5deg) translate(-58px,-26px); opacity:.72; }
+.specimen--2{ transform:rotate(3deg) translate(46px,4px); opacity:.86; }
+.specimen--3{ transform:rotate(-1.2deg) translate(0,44px); z-index:3; }
+.stack:hover .specimen--1{ transform:rotate(-8.5deg) translate(-76px,-34px); }
+.stack:hover .specimen--2{ transform:rotate(4.5deg) translate(62px,8px); }
+.stack:hover .specimen--3{ transform:rotate(0deg) translateY(38px); }
+@media (max-width:900px){
+  .stack{ min-height:300px; }
+  .specimen{ width:min(300px,90%); }
+  .specimen--1{ transform:rotate(-5deg) translate(-30px,-20px); }
+  .specimen--2{ transform:rotate(2.5deg) translate(26px,2px); }
+}
+
+/* Interactive proof strip */
+/* FIX: index.html emits a flex toolbar (.strip-label/.strip-controls/
+   .strip-sample), not a grid of .proof-card. The auto-fit grid forced the
+   chips and the sample into separate 190px columns and stretched them. */
+.land-strip{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  max-width:1240px; margin:0 auto; padding:0 clamp(1rem,4vw,3rem) clamp(2.5rem,6vw,5rem);
+}
+.proof-card{
+  text-align:left; padding:1.1rem 1.15rem; border-radius:var(--r);
+  background:var(--elevated); border:1px solid var(--hair);
+  box-shadow:var(--shadow-sm), var(--bevel); cursor:pointer;
+  transition:transform .3s var(--ease), border-color .3s var(--ease);
+}
+.proof-card:hover{ transform:translateY(-3px); border-color:var(--glass-brd); }
+.proof-card strong{ display:block; font-size:.9rem; color:var(--ink); margin-bottom:.3rem; }
+.proof-card em{ font-style:normal; font-size:.8rem; color:var(--ink-2); line-height:1.55; }
+.proof-swatch{ display:block; height:44px; border-radius:var(--r-xs); margin-bottom:.75rem; border:1px solid var(--hair); }
+.proof-swatch[data-s="paper"]{ background:linear-gradient(135deg,var(--sheet),var(--elevated)); }
+.proof-swatch[data-s="christmas"]{ background:linear-gradient(135deg,#0A1A12,#2E6B45 60%,#C8322F); }
+.proof-swatch[data-s="newyear"]{ background:linear-gradient(135deg,#08090D,#232833 55%,#D9B978); }
+
+.land-foot{
+  border-top:1px solid var(--hair); padding:1.6rem clamp(1rem,4vw,3rem);
+  text-align:center; font-size:.8rem; color:var(--ink-3);
+}
+
+/* ── SEASONAL BANNER (replaces the hard-coded Christmas banner) ── */
+.season-banner{
+  position:relative; display:flex; align-items:center; gap:.85rem; flex-wrap:wrap;
+  margin:0 0 1.25rem; padding:.85rem 1.1rem; border-radius:var(--r);
+  background:var(--glass); border:1px solid var(--glass-brd);
+  backdrop-filter:blur(var(--blur)); -webkit-backdrop-filter:blur(var(--blur));
+  box-shadow:var(--shadow), var(--bevel);
+}
+.season-banner .sb-emoji{ font-size:1.35rem; line-height:1; }
+.season-banner .sb-text{ font-size:.9rem; color:var(--ink); flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
+.season-banner .sb-sub{ color:var(--ink-2); }
+.season-banner .sb-actions{ display:flex; gap:.5rem; flex-wrap:wrap; }
+
+/* ── CUTOVER SIMULATOR (Settings → debug) ─────────────────── */
+.season-sim{ display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+.season-sim input[type="date"]{
+  padding:.4rem .55rem; border-radius:var(--r-xs); border:1px solid var(--hair);
+  background:var(--elevated); color:var(--ink); font:inherit; font-size:.85rem;
+}
+
+/* ── MOTION DISCIPLINE ────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  .penguin,.specimen,.proof-card,.sheet,.stack{ transition:none !important; animation:none !important; }
+  .penguin:hover,.penguin:focus-visible,.penguin:active{ transform:none !important; }
+  .star{ animation:none !important; opacity:.3 !important; }
+  body::after{ transition:none !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   ALIAS BRIDGE  (v4.0.0)
+   The revamp sheet was authored against one naming scheme; season.js,
+   penguin.js and the patched index.html emit another. These aliases
+   reconcile the two so every emitted class resolves to a real rule.
+   Kept at the end of the file so it wins on equal specificity.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Penguin sprites: .pq-* are the inner SVG parts, .pq--* the slots ── */
+.penguin, .pq { position: relative; display: inline-block; line-height: 0; }
+.penguin--peek, .pq--peek { position: absolute; right: 18px; bottom: -6px; width: 72px; }
+.penguin--corner, .pq--corner { position: fixed; right: 20px; bottom: 84px; width: 64px; z-index: 40; }
+.penguin--empty, .pq--empty { position: relative; margin: 0 auto 10px; width: 96px; }
+.pq-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pq-shadow { opacity: .18; }
+.pq-cap, .pq-eye, .pq-flip { transform-origin: 50% 50%; }
+
+/* Damped wobble: short, bounded, never continuous. */
+@keyframes pqWobble {
+  0%   { transform: rotate(0deg)   translateX(0); }
+  22%  { transform: rotate(-4deg)  translateX(-3px); }
+  48%  { transform: rotate(3.2deg) translateX(2px); }
+  74%  { transform: rotate(-1.6deg) translateX(-1px); }
+  100% { transform: rotate(0deg)   translateX(0); }
+}
+.penguin.wobble, .pq-wobble, .penguin:hover, .pq:hover {
+  animation: pqWobble 620ms cubic-bezier(.34,1.4,.5,1) 1;
+}
+.penguin:hover, .pq:hover { animation-iteration-count: 1; }
+
+/* ── Specimen stack: .spec-card is the emitted name ── */
+/* FIX: the three .spec-card--back/mid/front are translated in Y but the
+   stack had no height, so it collapsed and overlapped the copy below. */
+.spec-stack { position: relative; display: grid; place-items: center; min-height: 380px; }
+.spec-card {
+  position: relative; display: block; padding: 18px 20px; border-radius: 14px;
+  background: var(--sheet, #fffdf7);
+  border: 1px solid var(--hair, rgba(0,0,0,.10));
+  box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 10px 24px -18px rgba(0,0,0,.5);
+  transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease;
+}
+.spec-card--back  { transform: translateY(-14px) scale(.955); opacity: .62; }
+.spec-card--mid   { transform: translateY(-7px)  scale(.978); opacity: .82; }
+.spec-card--front { transform: translateY(0) scale(1); }
+.spec-stack:hover .spec-card--back  { transform: translateY(-18px) scale(.955); }
+.spec-stack:hover .spec-card--mid   { transform: translateY(-10px) scale(.978); }
+.spec-stack:hover .spec-card--front { transform: translateY(-3px) scale(1.012); }
+.spec-date { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+.spec-penguin { position: absolute; right: -10px; bottom: -12px; width: 58px; }
+
+/* ── Seasonal banner: emitted as .xmas-banner.season-banner with .xb-* ── */
+.xmas-banner, .season-banner {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 0 0 1rem; padding: .85rem 1.1rem; border-radius: var(--r, 12px);
+  background: var(--accent-soft, rgba(0,0,0,.05));
+  border: 1px solid var(--hair, rgba(0,0,0,.10));
+  min-width: 0;
+}
+.season-banner[data-season="christmas"] { border-left: 3px solid #b3261e; }
+.season-banner[data-season="newyear"]   { border-left: 3px solid #c9a227; }
+.xb-emoji { font-size: 1.25rem; line-height: 1; }
+.xb-text  { font-size: .95rem; }
+.xb-sub   { opacity: .72; }
+.xb-btn, .season-banner button { margin-left: auto; }
+
+/* ── Landing page emitted names ── */
+/* FIX: was an unconditional `display:block`, which beat the
+   `html[data-landing="on"] .landing` rule on equal specificity and
+   left the landing page permanently visible on top of #app. */
+.landing { display: none; }
+html[data-landing="on"] .landing { display: block; }
+.land-nav { display: flex; align-items: center; gap: 14px; }
+.land-nav-spacer, .land-nav-actions { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.land-brand, .land-mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.land-hero { display: grid; gap: 34px; align-items: center; }
+@media (min-width: 900px) { .land-hero { grid-template-columns: 1.05fr .95fr; } }
+.land-copy { max-width: 62ch; }
+.land-eyebrow { display: block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; opacity: .62; margin-bottom: 10px; }
+.land-title { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.06; }
+.land-lede { font-size: 1.06rem; opacity: .85; margin: 0 0 20px; }
+.land-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.land-word { opacity: .7; font-size: .9rem; }
+.land-specimen { position: relative; min-height: 380px; }
+.land-strip {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 26px; padding: 12px 14px; border-radius: 12px;
+  background: var(--elevated, rgba(0,0,0,.03));
+  border: 1px solid var(--hair, rgba(0,0,0,.08));
+}
+.strip-label { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+.strip-sep { opacity: .3; }
+.strip-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.strip-chip, .land-chip {
+  border: 1px solid var(--hair, rgba(0,0,0,.12)); border-radius: 999px;
+  padding: 5px 12px; font-size: .82rem; background: transparent; cursor: pointer;
+}
+.strip-chip.active, .land-chip.active { background: var(--accent-soft, rgba(0,0,0,.07)); }
+.strip-sample { width: 44px; height: 26px; border-radius: 6px; border: 1px solid var(--hair, rgba(0,0,0,.12)); }
+.strip-caret { opacity: .4; }
+.land-proof { display: grid; gap: 14px; margin-top: 30px; }
+@media (min-width: 760px) { .land-proof { grid-template-columns: repeat(3, 1fr); } }
+.proof-card { padding: 16px; border-radius: 12px; background: var(--elevated, rgba(0,0,0,.03)); border: 1px solid var(--hair, rgba(0,0,0,.08)); }
+.proof-swatch { display: block; width: 100%; height: 54px; border-radius: 8px; margin-bottom: 10px; }
+.land-foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--hair, rgba(0,0,0,.08)); display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.land-foot-note { opacity: .62; font-size: .86rem; }
+
+/* ── Season badge + simulator ── */
+.season-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 999px; font-size: .74rem;
+  letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--hair, rgba(0,0,0,.14));
+  background: var(--accent-soft, rgba(0,0,0,.05));
+}
+.season-sim { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; }
+.season-sim input, .season-sim select {
+  font: inherit; padding: 3px 7px; border-radius: 7px;
+  border: 1px solid var(--hair, rgba(0,0,0,.16)); background: transparent; color: inherit;
+}
+
+/* ── New Year starlight ── */
+#starLayer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+#starLayer .star {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  background: #f4e2a1; opacity: .0;
+  animation-name: starTwinkle; animation-iteration-count: infinite; animation-timing-function: ease-in-out;
+}
+@keyframes starTwinkle {
+  0%,100% { opacity: 0;   transform: scale(.6); }
+  50%     { opacity: .85; transform: scale(1);  }
+}
+
+/* ── Paper grain (Plane 0), never intercepts input ── */
+#grainLayer, .grain-layer {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  opacity: .28; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.42'/></svg>");
+}
+html[data-theme="midnight"] #grainLayer,
+html[data-theme="midnight"] .grain-layer { mix-blend-mode: screen; opacity: .16; }
+
+/* ── Reduced motion: lock sprites calm, kill drift ── */
+@media (prefers-reduced-motion: reduce) {
+  .penguin, .pq, .pq-wobble, .penguin.wobble,
+  .spec-card, .spec-stack:hover .spec-card--back,
+  .spec-stack:hover .spec-card--mid, .spec-stack:hover .spec-card--front {
+    animation: none !important; transition: none !important;
+  }
+  #starLayer .star { animation: none !important; opacity: .35; }
+  #snowLayer { display: none !important; }
+}
+
+/* ── Mobile: stay inside the 1–2 sprite cap, avoid clipping ── */
+@media (max-width: 720px) {
+  .penguin--corner, .pq--corner { display: none; }
+  .penguin--peek, .pq--peek { width: 56px; right: 10px; bottom: -4px; }
+  .spec-penguin { width: 46px; right: -6px; bottom: -8px; }
+  .land-hero { gap: 24px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SEASON → CANVAS BINDING  (v4.0.1)
+   The season token blocks define --canvas/--ink, but the base sheet
+   paints the page from [data-theme]. data-season does not replace
+   data-theme, so without this the New Year palette never reached the
+   page background. Bind season tokens to the real surfaces here.
+   ══════════════════════════════════════════════════════════════════ */
+
+html[data-season] { background-color: var(--canvas); color: var(--ink); }
+html[data-season] body { background-color: var(--canvas); color: var(--ink); }
+
+/* Sheets, rails and cards must follow the season too, not the base theme. */
+html[data-season] .sheet,
+html[data-season] .settings-card,
+html[data-season] .cal-card,
+html[data-season] .prompt-card,
+html[data-season] .spec-card,
+html[data-season] .proof-card,
+html[data-season] .land-strip {
+  background-color: var(--sheet, var(--canvas));
+  color: var(--ink);
+}
+html[data-season] .rail,
+html[data-season] .topbar,
+html[data-season] .tabbar,
+html[data-season] .drawer,
+html[data-season] .inspector {
+  background-color: var(--elevated, var(--canvas));
+  color: var(--ink);
+}
+
+/* Explicitly dark seasons: guarantee a dark canvas even if the base
+   theme resolved light, and lift secondary ink for legibility. */
+html[data-season="christmas"], html[data-season="christmas"] body { background-color:#0B1F16; color:#F2EDE2; }
+html[data-season="newyear"],   html[data-season="newyear"]   body { background-color:#0A0C12; color:#EDE9E0; }
+
+html[data-season="christmas"] .sheet, html[data-season="christmas"] .settings-card,
+html[data-season="christmas"] .cal-card, html[data-season="christmas"] .prompt-card,
+html[data-season="christmas"] .spec-card, html[data-season="christmas"] .proof-card,
+html[data-season="christmas"] .land-strip { background-color:#12291E; color:#F2EDE2; }
+
+html[data-season="newyear"] .sheet, html[data-season="newyear"] .settings-card,
+html[data-season="newyear"] .cal-card, html[data-season="newyear"] .prompt-card,
+html[data-season="newyear"] .spec-card, html[data-season="newyear"] .proof-card,
+html[data-season="newyear"] .land-strip { background-color:#141824; color:#EDE9E0; }
+
+/* Secondary text on dark seasons must clear AA (>=4.5:1). */
+html[data-season="christmas"] .land-lede, html[data-season="christmas"] .land-word,
+html[data-season="christmas"] .land-foot-note, html[data-season="christmas"] .land-eyebrow,
+html[data-season="newyear"] .land-lede, html[data-season="newyear"] .land-word,
+html[data-season="newyear"] .land-foot-note, html[data-season="newyear"] .land-eyebrow {
+  color: rgba(255,255,255,.86); opacity: 1;
+}
+html[data-season="christmas"] .spec-date, html[data-season="newyear"] .spec-date {
+  color: rgba(255,255,255,.72); opacity: 1;
+}
+
+/* Headline + body on dark seasons */
+html[data-season="christmas"] .land-title, html[data-season="newyear"] .land-title { color:#FFFDF6; }
+
+/* Buttons keep their accent fill and readable label on dark canvases. */
+html[data-season="christmas"] .btn, html[data-season="newyear"] .btn {
+  border-color: rgba(255,255,255,.22); color:#FFFDF6;
+}
+html[data-season="christmas"] .btn-primary { background:#B3261E; color:#FFF8F2; }
+html[data-season="newyear"]   .btn-primary { background:#C9A227; color:#14110A; }
+html[data-season="christmas"] .land-chip, html[data-season="newyear"] .land-chip,
+html[data-season="christmas"] .strip-chip, html[data-season="newyear"] .strip-chip {
+  color:#FFFDF6; border-color: rgba(255,255,255,.24);
+}
+
+/* The specimen "Today / I noticed…" column was overflowing the strip. */
+.spec-card { overflow: hidden; }
+.spec-card .spec-body, .spec-card p { margin: 0; overflow-wrap: anywhere; }
+
+
+/* ── Sign-in gate notice (v4.0.1) ─────────────────────────── */
+.gate-notice{
+  margin:14px 0 0; padding:10px 12px; border-radius:10px;
+  font-size:13.5px; line-height:1.5; text-align:left;
+  color:var(--ink,#2b2620);
+  background:var(--accent-soft,rgba(180,60,40,.12));
+  border:1px solid var(--hair,rgba(0,0,0,.14));
+  overflow-wrap:anywhere;
+}
+.gate-notice[data-kind="warn"]{ background:rgba(228,196,106,.16); }
+.gate-notice[data-kind="info"]{ background:var(--muted-bg,rgba(0,0,0,.05)); }
+.gate-notice.hidden{ display:none !important; }
+#authRetry{ margin-top:10px; }
+
+/* ══════════════════════════════════════════════════════════════════
+   SEASON SURFACE BINDING — COMPLETE SET  (v4.0.2)
+   v4.0.1 bound only .sheet/.rail/.topbar/etc. Every OTHER surface
+   (boot, gate, landing, palette, modal, toast, list rows, calendar
+   cells, stat cards) kept the base sheet's light-theme transparent
+   background while inheriting the season's cream ink — which is the
+   flat, unstyled column seen on mobile. Bind them all, and never let
+   a surface fall back to transparent.
+   ══════════════════════════════════════════════════════════════════ */
+
+html[data-season] .boot,
+html[data-season] .gate,
+html[data-season] .landing,
+html[data-season] .palette-box,
+html[data-season] .modal-box,
+html[data-season] .toast,
+html[data-season] .journal-list > *,
+html[data-season] .stat-grid > *,
+html[data-season] .habit-grid > *,
+html[data-season] .milestone-grid > *,
+html[data-season] .mood-grid > *,
+html[data-season] .admin-list > *,
+html[data-season] .profile-hero,
+html[data-season] .cal-preview,
+html[data-season] .insp-body,
+html[data-season] .drawer-head,
+html[data-season] .view,
+html[data-season] .main,
+html[data-season] .shell {
+  background-color: var(--sheet, var(--canvas));
+  color: var(--ink);
+}
+
+/* Inputs, selects and contenteditable must be opaque too, or the ruled
+   paper texture shows through as a washed-out band. */
+html[data-season] input,
+html[data-season] select,
+html[data-season] textarea,
+html[data-season] .editor,
+html[data-season] .search,
+html[data-season] .mini-select,
+html[data-season] .title-field {
+  background-color: var(--muted-bg, var(--sheet, var(--canvas))) !important;
+  color: var(--ink) !important;
+  border-color: var(--hair) !important;
+}
+html[data-season] input::placeholder,
+html[data-season] textarea::placeholder,
+html[data-season] .editor[data-placeholder]:empty::before,
+html[data-season] .title-field::placeholder {
+  color: var(--ink-3, rgba(255,255,255,.55)) !important;
+  opacity: 1;
+}
+
+/* Chips, pills, segmented controls and secondary buttons. */
+html[data-season] .chip,
+html[data-season] .strip-chip,
+html[data-season] .seg,
+html[data-season] .seg > button,
+html[data-season] .btn:not(.btn-primary):not(.btn-danger),
+html[data-season] .icon-btn,
+html[data-season] .mini-nav,
+html[data-season] .nav-item,
+html[data-season] .rail-item,
+html[data-season] .theme-card,
+html[data-season] .season-badge {
+  background-color: var(--elevated, var(--canvas)) !important;
+  color: var(--ink) !important;
+  border-color: var(--hair) !important;
+}
+html[data-season] .chip.active,
+html[data-season] .strip-chip.active,
+html[data-season] .seg > button.active,
+html[data-season] .nav-item.active,
+html[data-season] .rail-item.active {
+  background-color: var(--accent-soft, rgba(255,255,255,.10)) !important;
+  color: var(--ink) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Heatmap / calendar cells: the base sheet uses very light tints that
+   vanish on a dark canvas. Re-tint from the season accent. */
+html[data-season] .heat-cell[data-level="0"]{ background-color: color-mix(in srgb, var(--ink) 7%, transparent) !important; }
+html[data-season] .heat-cell[data-level="1"]{ background-color: color-mix(in srgb, var(--accent) 26%, transparent) !important; }
+html[data-season] .heat-cell[data-level="2"]{ background-color: color-mix(in srgb, var(--accent) 52%, transparent) !important; }
+html[data-season] .heat-cell[data-level="3"]{ background-color: color-mix(in srgb, var(--accent) 82%, transparent) !important; }
+html[data-season] .cal-cell,
+html[data-season] .cal-grid > * {
+  background-color: var(--muted-bg, var(--elevated, var(--canvas))) !important;
+  color: var(--ink) !important;
+  border-color: var(--hair) !important;
+}
+
+/* Dividers, rules and hairlines. */
+html[data-season] .rule,
+html[data-season] .fmt-sep,
+html[data-season] hr,
+html[data-season] .cal-dow > span {
+  border-color: var(--hair) !important;
+  color: var(--ink-2) !important;
+}
+
+/* Secondary/muted text must clear AA on the dark canvas. */
+html[data-season] .muted,
+html[data-season] .settings-note,
+html[data-season] .meta-line,
+html[data-season] .insp-k,
+html[data-season] .tt-eyebrow,
+html[data-season] .date-eyebrow,
+html[data-season] .spec-date,
+html[data-season] .boot-sub,
+html[data-season] .gate-fine,
+html[data-season] .gate-foot,
+html[data-season] .land-foot,
+html[data-season] .land-proof,
+html[data-season] .strip-label,
+html[data-season] .subhead {
+  color: var(--ink-2, rgba(255,255,255,.78)) !important;
+  opacity: 1;
+}
+
+/* The boot screen must not sit on a transparent backdrop. */
+html[data-season] .boot { background-color: var(--canvas) !important; background-image:none !important; opacity:1 !important; }
+/* v4.1.1: season rule above must not clobber the boot fade-out.
+   Once .is-done is set, let the transition run instead of snapping. */
+html[data-season] .boot.is-done { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+html[data-season] .boot-title, html[data-season] .gate-title { color: var(--ink) !important; }
+html[data-season] .boot-bar { background-color: color-mix(in srgb, var(--ink) 14%, transparent) !important; }
+html[data-season] .boot-bar > span { background-color: var(--accent) !important; }
+
+/* Landing page surfaces. */
+html[data-season] .landing { background-color: var(--canvas) !important; }
+html[data-season] .land-nav,
+html[data-season] .land-foot,
+html[data-season] .land-strip { background-color: var(--elevated, var(--canvas)) !important; }
+html[data-season] .land-title,
+html[data-season] .land-copy h1 { color: var(--ink) !important; }
+html[data-season] .land-lede,
+html[data-season] .land-proof,
+html[data-season] .land-foot-note,
+html[data-season] .land-eyebrow { color: var(--ink-2, rgba(255,255,255,.86)) !important; }
+
+/* Specimen stack on the landing page. */
+html[data-season] .spec-card { background-color: var(--sheet, var(--canvas)) !important; color: var(--ink) !important; border-color: var(--hair) !important; }
+html[data-season] .spec-card h3 { color: var(--ink) !important; }
+html[data-season] .spec-card p { color: var(--ink-2) !important; }
+
+/* ── Sign-in gate: theme toggle + legible disabled state (v4.0.3) ──
+   .gate-theme previously had no rule in any stylesheet, so it rendered as a
+   raw browser button clashing with every other control. The disabled Google
+   button used opacity:.55, which dropped its label below the WCAG AA 4.5:1
+   floor the design spec requires (section 5.2). */
+.gate-theme{
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  margin: 1.1rem auto 0; padding: .55rem 1rem; min-height: 44px;
+  font: inherit; font-size: .86rem; font-weight: 500; letter-spacing: .01em;
+  color: var(--ink-2, #635B52); cursor: pointer;
+  background: var(--elevated, rgba(0,0,0,.03));
+  border: 1px solid var(--hair, rgba(0,0,0,.12));
+  border-radius: 999px;
+  transition: background .14s ease-out, color .14s ease-out, border-color .14s ease-out;
+}
+.gate-theme:hover{ background: var(--accent-soft, rgba(0,0,0,.06)); color: var(--ink, #1F1D1A); }
+.gate-theme:focus-visible{ outline: 2px solid var(--accent, #8C2D2E); outline-offset: 2px; }
+
+/* Disabled controls: keep the label readable instead of fading the whole
+   element. Desaturate the surface, keep text at full token contrast. */
+.btn-google[disabled], .btn-google[aria-disabled="true"]{
+  opacity: 1 !important;
+  filter: grayscale(.35);
+  cursor: not-allowed;
+}
+.btn-google[disabled] span,
+.btn-google[aria-disabled="true"] span{ opacity: .82; }
+html[data-season] .btn-google[disabled]{
+  background: var(--surface-2, rgba(255,255,255,.08));
+  color: var(--ink, #F1F5F9);
+  border-color: var(--hair, rgba(255,255,255,.18));
+}
+
+
+/* ── LAYOUT INTEGRITY GUARDS (v4.0.3) ─────────────────────────
+   Prevent the horizontal-overflow class of crashes at any width. */
+html, body { max-width: 100%; }
+.shell, .main, .view, .sheet, .rail, .inspector, .drawer { min-width: 0; }
+.sheet, .cal-card, .settings-card, .prompt-card, .stat-card,
+.journal-list, .admin-list, .profile-hero, .theme-card { max-width: 100%; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+.editor, .title-field, input, select, textarea { max-width: 100%; }
+pre, code, .mono { overflow-wrap: anywhere; }
+/* Long unbroken strings must wrap, not widen the page. */
+.sheet, .editor, .journal-list, .admin-list, .prompt-text { overflow-wrap: break-word; }
+
+
+/* ══════════════════════════════════════════════════════════════════
+   ANIMATED BOOT — v4.0.5
+   GPU-only properties (transform/opacity) so the loader stays at 60fps
+   even on a cold start while the main thread is parsing app.js.
+   ══════════════════════════════════════════════════════════════════ */
+.boot{will-change:opacity}
+.boot-inner{position:relative;padding:0 24px}
+.boot-mark{display:grid;place-items:center;margin:0 auto 18px;width:64px;height:64px}
+.boot-mark svg{width:52px;height:52px;color:var(--accent);animation:cq-quill 2.6s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes cq-quill{
+  0%,100%{transform:translate3d(0,0,0) rotate(-7deg)}
+  50%    {transform:translate3d(0,-7px,0) rotate(7deg)}
+}
+.boot-title{font-family:var(--serif,Georgia,serif);font-size:clamp(1.6rem,5vw,2.3rem);letter-spacing:.01em;margin:0 0 6px;color:var(--ink)}
+.boot-title .amp{color:var(--accent)}
+.boot-sub{margin:0 0 22px;font-size:14px;color:var(--ink-2,rgba(0,0,0,.6));min-height:1.4em;transition:opacity .3s ease}
+.boot-bar{position:relative;height:5px;max-width:240px;margin:0 auto;background:color-mix(in srgb,var(--ink) 13%,transparent);border-radius:99px;overflow:hidden}
+.boot-bar>span{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#e8c46a));
+  transition:width .45s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 0 12px color-mix(in srgb,var(--accent) 55%,transparent)}
+.boot-bar::after{content:"";position:absolute;inset:0;border-radius:99px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:translate3d(-100%,0,0);animation:cq-sheen 1.7s ease-in-out infinite}
+@keyframes cq-sheen{0%{transform:translate3d(-100%,0,0)}60%,100%{transform:translate3d(240%,0,0)}}
+.boot-escape{margin-top:20px;background:none;border:0;color:var(--ink-2,rgba(0,0,0,.6));
+  font-size:13.5px;text-decoration:underline;text-underline-offset:3px;padding:8px;cursor:pointer;
+  animation:cq-fadein .5s ease both}
+@keyframes cq-fadein{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
+/* Ink-dot pulse under the title */
+.boot-inner::after{content:"";display:block;width:120px;height:12px;margin:22px auto 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' viewBox='0 0 6 6'%3E%3Ccircle cx='3' cy='3' r='1.1' fill='%2314161a' fill-opacity='0.22'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.35;animation:cq-dots 2.2s ease-in-out infinite}
+@keyframes cq-dots{0%,100%{opacity:.22;transform:scale(.97)}50%{opacity:.5;transform:scale(1)}}
+.boot.done{opacity:0;transition:opacity .5s ease;pointer-events:none}
+
+/* Keep the loader honest for motion-sensitive users. */
+@media(prefers-reduced-motion:reduce){
+  .boot-mark svg,.boot-bar::after,.boot-inner::after,.boot-escape{animation:none!important}
+  }
+
+/* ── FIX: 1280/1281 discontinuity (953px -> 674px sheet jump) ──
+   The inspector used to appear in one step at 1281px, collapsing the
+   writing column by 279px. Fade the inspector in over a 160px band so
+   the sheet width stays monotonic. */
+@media(min-width:1281px) and (max-width:1440px){
+  .inspector{opacity:0;animation:cq-insp .5s ease .15s forwards}
+  @keyframes cq-insp{to{opacity:1}}
+}
+@media(min-width:1281px){
+  .app{grid-template-columns:var(--rail-w) minmax(0,1fr) clamp(200px,min(280px,20vw),280px)}
+}
+
+
+/* ============================================================
+   v4.1 · BOOT ANIMATION + FLUID MOTION LAYER
+   ============================================================ */
+#loadingScreen.boot{
+  position:fixed; inset:0; z-index:9999; display:grid; place-items:center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+    var(--canvas, #0A1A12);
+  transition:opacity .55s var(--ease, cubic-bezier(.22,.61,.36,1)), visibility .55s;
+}
+#loadingScreen.boot.is-done{ opacity:0; visibility:hidden; pointer-events:none; }
+.boot-canvas{ position:absolute; inset:0; width:100%; height:100%; }
+.boot-inner{ position:relative; z-index:2; display:grid; justify-items:center; gap:.85rem; text-align:center; padding:1.5rem; }
+
+.boot-mark{ position:relative; display:grid; place-items:center; color:var(--accent, #E4C46A); }
+.boot-mark svg{ position:relative; z-index:2; }
+.bm-quill{ stroke-dasharray:120; stroke-dashoffset:120; animation:cqDraw 1.5s var(--ease, ease) forwards; }
+.bm-nib{ stroke-dasharray:12; stroke-dashoffset:12; animation:cqDraw .5s ease .9s forwards; }
+@keyframes cqDraw{ to{ stroke-dashoffset:0; } }
+.boot-ring{
+  position:absolute; width:86px; height:86px; border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--accent, #E4C46A) 45%, transparent);
+  animation:cqRing 2.6s cubic-bezier(.4,0,.2,1) infinite;
+}
+.boot-ring--2{ animation-delay:1.3s; }
+@keyframes cqRing{
+  0%{ transform:scale(.62); opacity:0; }
+  35%{ opacity:.85; }
+  100%{ transform:scale(1.5); opacity:0; }
+}
+
+.boot-title{ margin:.35rem 0 0; font-family:var(--font-display, "Newsreader", serif); font-size:clamp(1.7rem,5vw,2.5rem); letter-spacing:.01em; }
+.bt-word{ display:inline-block; opacity:0; transform:translateY(14px) rotate(2deg); animation:cqWord .7s var(--ease, ease) forwards; animation-delay:calc(var(--i) * .13s + .15s); }
+@keyframes cqWord{ to{ opacity:1; transform:none; } }
+.bt-amp{ color:var(--accent, #E4C46A); font-style:italic; }
+
+.boot-sub{ margin:0; color:var(--ink-2, #AFC4B2); font-size:.92rem; min-height:1.2em; }
+.boot-bar{
+  position:relative; width:min(320px, 74vw); height:6px; border-radius:99px; overflow:hidden;
+  background:color-mix(in srgb, var(--ink, #F4F1E6) 12%, transparent);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35);
+}
+#loaderBarFill{
+  display:block; height:100%; width:0%;
+  border-radius:99px;
+  background:linear-gradient(90deg, color-mix(in srgb, var(--accent,#E4C46A) 70%, transparent), var(--accent,#E4C46A));
+  transition:width .28s cubic-bezier(.22,.61,.36,1);
+}
+.boot-bar-sheen{
+  position:absolute; inset:0; width:38%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.30), transparent);
+  animation:cqSheen 1.6s linear infinite;
+}
+@keyframes cqSheen{ from{ transform:translateX(-120%); } to{ transform:translateX(320%); } }
+.boot-meta{ display:flex; gap:.85rem; align-items:baseline; font-size:.76rem; color:var(--ink-3, #7E9787); }
+.boot-step::after{ content:""; animation:cqDots 1.4s steps(4,end) infinite; }
+@keyframes cqDots{ 0%{content:"";} 25%{content:".";} 50%{content:"..";} 75%{content:"...";} }
+.boot-dots{ display:flex; gap:.4rem; }
+.boot-dots i{ width:5px; height:5px; border-radius:50%; background:var(--accent,#E4C46A); opacity:.4; animation:cqPulse 1.2s ease-in-out infinite; }
+.boot-dots i:nth-child(2){ animation-delay:.16s; } .boot-dots i:nth-child(3){ animation-delay:.32s; }
+@keyframes cqPulse{ 0%,100%{ opacity:.25; transform:translateY(0); } 50%{ opacity:1; transform:translateY(-4px); } }
+.boot-escape{ margin-top:.6rem; background:none; border:1px dashed var(--hair, rgba(255,255,255,.18)); color:var(--ink-2,#AFC4B2); padding:.45rem .9rem; border-radius:99px; cursor:pointer; font:inherit; font-size:.82rem; transition:transform .2s var(--ease, ease); }
+.boot-escape:hover{ transform:translateY(-1px); }
+.boot-sig{ margin:.9rem 0 0; font-size:.74rem; color:var(--ink-3,#7E9787); }
+.boot-sig a{ color:var(--accent,#E4C46A); text-decoration:none; }
+.boot-sig strong{ color:var(--ink-2,#AFC4B2); }
+
+/* ---- fluid feel: unified easing on interactive chrome ---- */
+.btn,.icon-btn,.rail-item,.chip,.tab,.theme-card,.strip-chip,.land-chip,.tabbar button,.mini-nav,.nav-item{
+  transition:transform .22s cubic-bezier(.22,.61,.36,1),
+             background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .28s ease;
+  will-change:transform;
+}
+.btn:active,.icon-btn:active,.rail-item:active,.chip:active,.tab:active,.strip-chip:active,.nav-item:active{ transform:scale(.965); }
+.btn:hover,.icon-btn:hover,.strip-chip:hover,.land-chip:hover{ transform:translateY(-1.5px); }
+.view.active{ animation:cqViewIn .34s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes cqViewIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+.sheet,.cal-card,.settings-card,.prompt-card,.stat-card,.journal-item{ animation:cqRise .4s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes cqRise{ from{ opacity:0; transform:translateY(12px) scale(.995); } to{ opacity:1; transform:none; } }
+#toast{ transition:transform .32s cubic-bezier(.22,.61,.36,1), opacity .32s ease; }
+.palette-box,.modal-box{ animation:cqPop .26s cubic-bezier(.22,1.1,.36,1) both; }
+@keyframes cqPop{ from{ opacity:0; transform:translateY(8px) scale(.97); } to{ opacity:1; transform:none; } }
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{
+  animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+}
+
+/* ---- maker / instagram ---- */
+.land-insta{ display:inline-flex; align-items:center; gap:.45rem; color:var(--ink-2,#AFC4B2); text-decoration:none; font-size:.82rem; transition:color .2s ease, transform .2s var(--ease,ease); }
+.land-insta:hover{ color:var(--accent,#E4C46A); transform:translateY(-1px); }
+.land-insta strong{ color:var(--ink,#F4F1E6); font-weight:600; }
+.land-insta em{ font-style:normal; color:var(--accent,#E4C46A); }
+.maker-card .maker-row{ display:flex; align-items:center; gap:.85rem; flex-wrap:wrap; }
+.maker-avatar{ width:48px; height:48px; border-radius:50%; object-fit:cover; border:1px solid var(--hair,rgba(255,255,255,.14)); box-shadow:var(--shadow,0 4px 14px rgba(0,0,0,.25)); }
+.maker-text{ display:grid; gap:.1rem; margin-right:auto; }
+.maker-text strong{ font-size:.98rem; }
+.maker-handle{ color:var(--accent,#E4C46A); text-decoration:none; font-size:.85rem; }
+.maker-handle:hover{ text-decoration:underline; }
+
+/* ══════════════════════════════════════════════════════════════════
+   v4.1 · BOOT CONTRAST + COMPLETION SNAP
+   Real selectors: .boot / .boot-mark / .boot-title / .boot-bar / #loaderBarFill
+   Fixes: faint emblem+text on dark green; sub-pixel sliver at 100%.
+   ══════════════════════════════════════════════════════════════════ */
+.boot-mark svg{
+  filter:drop-shadow(0 0 12px rgba(214,178,106,.55)) brightness(1.28) saturate(1.05);
+}
+.boot-title{
+  color:#f6efdd;
+  text-shadow:0 1px 10px rgba(0,0,0,.5);
+}
+.boot-sub,.boot-step,.boot-meta,.boot-sig{
+  color:rgba(246,239,221,.94);
+}
+.boot-bar{
+  background:rgba(246,239,221,.18);
+  box-shadow:inset 0 0 0 1px rgba(246,239,221,.10);
+}
+/* Snap the fill to full width once complete — kills the 99%→100% sliver */
+#loadingScreen.boot.is-done #loaderBarFill,
+#loadingScreen.boot.is-done .boot-bar>span{
+  width:100% !important;
+  transition:width .18s ease-out;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   Boot-screen legibility pass (v4.1.0 final)
+   The emblem inherited --accent, which is #C8322F (red) in some seasons
+   and reads faint against the dark-green canvas. Force a bright gold
+   mark + lift the wordmark, status line and signature.
+   ══════════════════════════════════════════════════════════════════ */
+#loadingScreen.boot .boot-mark,
+#loadingScreen.boot .boot-mark svg{
+  color:#D6B26A !important;
+  filter:drop-shadow(0 0 16px rgba(214,178,106,.72)) brightness(1.22) saturate(1.12);
+}
+#loadingScreen.boot .bt-amp{ color:#D6B26A !important; }
+#loadingScreen.boot .boot-title{ color:#FBF6E9 !important; }
+#loadingScreen.boot .bt-word{ text-shadow:0 1px 10px rgba(0,0,0,.45); }
+#loadingScreen.boot .boot-sub,
+#loadingScreen.boot .boot-step,
+#loadingScreen.boot .boot-meta,
+#loadingScreen.boot .boot-sig{
+  color:rgba(250,246,235,.96) !important;
+}
+#loadingScreen.boot .boot-sig strong{ color:#F2DCA8 !important; }
+#loadingScreen.boot .boot-sig a{ color:#F2DCA8 !important; text-decoration:underline; text-underline-offset:2px; }
+#loadingScreen.boot .boot-bar{ background:rgba(250,246,235,.22) !important; }
+/* snap the final sliver: at is-done the inline width is already 100% */
+#loadingScreen.boot.is-done #loaderBarFill{ width:100% !important; }
+
+
+#loadingScreen.boot .boot-bar{
+  overflow:hidden;
+}
+
+/* ============================================================
+   APP-SHELL REVAMP  (v4.1.2)
+   The v4.1.x revamp layer styled the landing page and boot screen
+   heavily but barely touched the signed-in chrome (.topbar 2 rules,
+   .rail 7) — so the app looked like the old base build. This layer
+   brings the same depth/tactility to the working surfaces.
+   Loads LAST so it wins the cascade.
+   ============================================================ */
+
+/* ── Topbar: glass, hairline, soft depth ─────────────────── */
+.topbar{
+  background:linear-gradient(180deg, var(--glass), color-mix(in srgb, var(--glass) 72%, transparent));
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.25);
+  backdrop-filter:blur(var(--blur)) saturate(1.25);
+  border-bottom:1px solid var(--hair);
+  box-shadow:0 1px 0 rgba(255,255,255,.04), 0 10px 30px -18px rgba(0,0,0,.55);
+  padding-block:10px;
+}
+.topbar-title .tt-eyebrow{
+  letter-spacing:.16em; font-size:.66rem; color:var(--ink-3);
+}
+.topbar-title .tt-main{
+  font-family:"Newsreader",serif; font-weight:600; letter-spacing:-.01em;
+}
+.icon-btn{
+  border:1px solid transparent; border-radius:12px;
+  transition:background .18s cubic-bezier(.22,.61,.36,1), transform .18s cubic-bezier(.22,.61,.36,1), border-color .18s;
+}
+.icon-btn:hover{ background:var(--accent-soft); border-color:var(--glass-brd); transform:translateY(-1px); }
+.icon-btn:active{ transform:translateY(0) scale(.97); }
+
+/* ── Rail: layered, tactile, active glow ─────────────────── */
+.rail{
+  background:linear-gradient(180deg, color-mix(in srgb, var(--elevated) 92%, transparent), var(--canvas));
+  border-right:1px solid var(--hair);
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.03);
+}
+.rail-item{
+  border-radius:12px; margin:2px 8px; border:1px solid transparent;
+  transition:background .18s cubic-bezier(.22,.61,.36,1), color .18s, transform .18s cubic-bezier(.22,.61,.36,1);
+}
+.rail-item:hover{ background:var(--accent-soft); transform:translateX(2px); }
+.rail-item.active{
+  background:var(--accent-soft);
+  border-color:var(--glass-brd);
+  box-shadow:var(--bevel), 0 6px 18px -12px rgba(0,0,0,.6);
+  color:var(--ink);
+}
+.rail-item.active .ri-ico{ filter:drop-shadow(0 0 6px var(--season-glow)); }
+
+/* ── Sheet: real paper depth ─────────────────────────────── */
+.sheet{
+  border:1px solid var(--hair);
+  border-radius:18px;
+  box-shadow:var(--bevel), 0 1px 2px rgba(0,0,0,.18), 0 24px 60px -34px rgba(0,0,0,.7);
+  background:var(--sheet);
+  overflow:hidden;
+}
+.sheet-head{ padding-bottom:6px; }
+.date-main{
+  font-family:"Newsreader",serif; font-weight:600; letter-spacing:-.015em;
+}
+.title-field{
+  font-family:"Newsreader",serif; font-weight:500;
+  background:transparent; border:0; border-bottom:1px dashed transparent;
+  transition:border-color .2s;
+}
+.title-field:focus{ outline:none; border-bottom-color:var(--hair); }
+.editor{ line-height:1.75; }
+.editor:focus{ outline:none; }
+
+/* ── Formatting bar: pill cluster ────────────────────────── */
+.fmt-bar{
+  background:color-mix(in srgb, var(--elevated) 70%, transparent);
+  border:1px solid var(--hair); border-radius:12px; padding:4px;
+  gap:2px;
+}
+.fmt-bar button{
+  border-radius:9px; border:1px solid transparent;
+  transition:background .16s, transform .16s, border-color .16s;
+}
+.fmt-bar button:hover{ background:var(--accent-soft); border-color:var(--glass-brd); }
+.fmt-bar button:active{ transform:scale(.94); }
+
+/* ── Buttons: unified tactile chrome ─────────────────────── */
+.btn{
+  border-radius:12px;
+  transition:transform .18s cubic-bezier(.22,.61,.36,1), box-shadow .18s, background .18s, border-color .18s;
+}
+.btn:hover{ transform:translateY(-1px); box-shadow:0 8px 20px -14px rgba(0,0,0,.7); }
+.btn:active{ transform:translateY(0) scale(.985); }
+.btn-primary{
+  background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, white), var(--accent));
+  border:1px solid color-mix(in srgb, var(--accent) 70%, black);
+  box-shadow:var(--bevel), 0 10px 24px -16px var(--accent);
+}
+
+/* ── Cards / stat / theme tiles ──────────────────────────── */
+.settings-card, .stat-card, .prompt-card, .cal-card, .theme-card{
+  border:1px solid var(--hair); border-radius:16px;
+  background:color-mix(in srgb, var(--elevated) 62%, transparent);
+  box-shadow:var(--bevel), 0 14px 40px -30px rgba(0,0,0,.65);
+  transition:transform .2s cubic-bezier(.22,.61,.36,1), border-color .2s, box-shadow .2s;
+}
+.theme-card:hover, .stat-card:hover{
+  transform:translateY(-2px); border-color:var(--glass-brd);
+  box-shadow:var(--bevel), 0 20px 48px -30px rgba(0,0,0,.75);
+}
+
+/* ── Gate (auth) screen ──────────────────────────────────── */
+.gate-card{
+  border:1px solid var(--glass-brd); border-radius:20px;
+  background:color-mix(in srgb, var(--elevated) 78%, transparent);
+  -webkit-backdrop-filter:blur(var(--blur)); backdrop-filter:blur(var(--blur));
+  box-shadow:var(--bevel), 0 30px 80px -40px rgba(0,0,0,.8);
+  padding:34px 30px;
+}
+.gate-title{ font-family:"Newsreader",serif; font-weight:600; letter-spacing:-.02em; }
+.gate-mark{ font-size:2rem; filter:drop-shadow(0 4px 12px rgba(0,0,0,.4)); }
+.btn-google{
+  border-radius:13px; border:1px solid var(--hair);
+  background:color-mix(in srgb, var(--elevated) 90%, transparent);
+  transition:transform .18s cubic-bezier(.22,.61,.36,1), box-shadow .18s, border-color .18s;
+}
+.btn-google:hover{ transform:translateY(-1px); border-color:var(--glass-brd); box-shadow:0 10px 26px -18px rgba(0,0,0,.7); }
+.gate-notice{ border-radius:12px; padding:10px 12px; border:1px solid var(--glass-brd); }
+.gate-notice[data-kind="error"]{ background:rgba(217,83,79,.14); border-color:rgba(217,83,79,.4); }
+.gate-notice[data-kind="warn"]{ background:rgba(228,196,106,.14); border-color:rgba(228,196,106,.4); }
+.gate-notice[data-kind="info"]{ background:var(--accent-soft); }
+
+/* ── Tabbar (mobile) ─────────────────────────────────────── */
+.tabbar{
+  background:linear-gradient(0deg, var(--glass), color-mix(in srgb, var(--glass) 70%, transparent));
+  -webkit-backdrop-filter:blur(var(--blur)); backdrop-filter:blur(var(--blur));
+  border-top:1px solid var(--hair);
+}
+.tab{ border-radius:12px; margin:4px 3px; transition:background .18s, color .18s; }
+.tab.active{ background:var(--accent-soft); color:var(--ink); }
+
+/* ── Inspector ───────────────────────────────────────────── */
+.inspector{
+  background:linear-gradient(180deg, color-mix(in srgb, var(--elevated) 88%, transparent), var(--canvas));
+  border-left:1px solid var(--hair);
+}
+.insp-block{ border-bottom:1px dashed var(--hair); padding-block:9px; }
+.insp-k{ letter-spacing:.08em; text-transform:uppercase; font-size:.66rem; color:var(--ink-3); }
+
+/* ── View rise-in ────────────────────────────────────────── */
+@keyframes cqRise{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
+.view.active{ animation:cqRise .42s cubic-bezier(.22,.61,.36,1) both; }
+
+@media (prefers-reduced-motion:reduce){
+  .view.active{ animation:none; }
+  .btn:hover,.icon-btn:hover,.rail-item:hover,.theme-card:hover,.stat-card:hover{ transform:none; }
+}
+html[data-motion="off"] .view.active{ animation:none; }
+
+/* ── Inspector label/value collision fix ────────────────────
+   .insp-block had no layout, so "Words" + "0" rendered as "WORDS0". */
+.insp-block{
+  display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+}
+.insp-k{ flex:0 0 auto; }
+.insp-v{ flex:1 1 auto; text-align:right; font-variant-numeric:tabular-nums; }
+
+/* ── Formatting toolbar: blend into the sheet ─────────────── */
+.fmt-bar{
+  background:color-mix(in srgb, var(--sheet) 86%, var(--elevated));
+  border-color:var(--hair);
+}
+.fmt-bar button{
+  background:transparent; color:var(--ink-2); min-width:30px; height:30px;
+}
+.fmt-bar button:hover{ color:var(--ink); }
+
+/* ── Save pill contrast ───────────────────────────────────── */
+.save-pill{ color:var(--ink-2); border:1px solid var(--hair); border-radius:999px; padding:4px 10px; }
+.save-pill[data-state="saved"]{ color:var(--ok); border-color:color-mix(in srgb, var(--ok) 40%, transparent); }
+.save-pill[data-state="unsaved"]{ color:var(--warn); border-color:color-mix(in srgb, var(--warn) 40%, transparent); }
+.save-pill[data-state="error"]{ color:var(--bad); border-color:color-mix(in srgb, var(--bad) 40%, transparent); }
+
+/* ── Rail item width consistency ──────────────────────────── */
+.rail-item{ width:calc(100% - 16px); box-sizing:border-box; }
+
+
+/* ══════════════════════════════════════════════════════════════
+   v4.1.2 POLISH PASS — stronger glass, sheet elevation, rail tile
+   ══════════════════════════════════════════════════════════════ */
+
+/* Topbar: make the glass unmistakable — translucent fill + edge light */
+.topbar{
+  background:color-mix(in srgb, var(--paper, #12291e) 62%, transparent) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid color-mix(in srgb, var(--hair, #3a4a3f) 70%, transparent);
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 8px 24px -12px rgba(0,0,0,.55);
+}
+
+/* Sheet: lift it off the page with a real surface + rim light */
+.sheet{
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--paper, #12291e) 88%, #ffffff 12%),
+    var(--paper, #12291e)) !important;
+  border:1px solid color-mix(in srgb, var(--hair, #3a4a3f) 80%, transparent);
+  border-radius:18px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.07) inset,
+    0 18px 48px -20px rgba(0,0,0,.6),
+    0 2px 8px -4px rgba(0,0,0,.4);
+}
+
+/* Editor well: inset so it reads as recessed paper, not a flat block */
+.editor{
+  background:color-mix(in srgb, var(--paper, #12291e) 70%, #000 30%);
+  border-radius:12px;
+  box-shadow:0 1px 3px rgba(0,0,0,.35) inset;
+}
+
+/* Formatting toolbar: give the group a real surface and the buttons edges */
+.fmt-bar{
+  background:color-mix(in srgb, var(--paper, #12291e) 78%, #fff 6%);
+  border:1px solid color-mix(in srgb, var(--hair, #3a4a3f) 75%, transparent);
+  border-radius:12px;
+  padding:4px;
+  gap:2px;
+}
+.fmt-bar button{
+  border-radius:8px;
+  border:1px solid transparent;
+  min-width:30px; height:28px;
+  color:color-mix(in srgb, var(--ink, #e8e3d6) 88%, transparent);
+}
+.fmt-bar button:hover{
+  background:color-mix(in srgb, var(--ink, #e8e3d6) 12%, transparent);
+  border-color:color-mix(in srgb, var(--hair, #3a4a3f) 80%, transparent);
+}
+
+/* Rail profile tile: stop it clashing — match the rail surface */
+.profile-chip{
+  background:color-mix(in srgb, var(--paper, #12291e) 82%, #fff 8%) !important;
+  border:1px solid color-mix(in srgb, var(--hair, #3a4a3f) 75%, transparent);
+  border-radius:12px;
+  color:var(--ink, #e8e3d6);
+}
+.profile-chip .avatar{
+  background:color-mix(in srgb, var(--ink, #e8e3d6) 16%, transparent);
+  color:var(--ink, #e8e3d6);
+}
+.profile-chip .pc-text strong{ color:var(--ink, #e8e3d6); }
+.profile-chip .pc-text em{ color:color-mix(in srgb, var(--ink, #e8e3d6) 60%, transparent); }
+
+/* Rail nav: tighten icon/label pairing */
+.rail-item{ gap:10px; }
+.rail-item .ri-ico{ width:20px; text-align:center; flex:0 0 20px; }
+
+/* Inspector values: keep them off the panel edge */
+.insp-block{ padding-right:6px; }
+.insp-v{ text-align:right; }
