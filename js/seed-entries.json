@@ -1,0 +1,91 @@
+{
+ "2026-12-21": {
+  "id": "seed-2026-12-21",
+  "title": "Planning the January build cycle",
+  "html": "<p>## Context It started as a marginal note and became a decision worth keeping. The thread under #planning keeps pulling me back, and the measure of the page forces the argument into sentences instead of bullets.</p><p>- Drafted before the noise of the day - Sharpened the one claim that matters - Left the rest as open questions</p><p>> Keep the chronicle sharp; the rest is decoration. </p>",
+  "words": 222,
+  "mood": "focused",
+  "tags": [
+   "planning",
+   "engineering"
+  ],
+  "status": "published",
+  "isSample": true,
+  "createdAt": "2026-12-21T09:00:00.000Z",
+  "updatedAt": "2026-12-21T21:00:00.000Z"
+ },
+ "2026-12-18": {
+  "id": "seed-2026-12-18",
+  "title": "On deep work and its costs",
+  "html": "<p>## Context It started as a marginal note and became a decision worth keeping. The thread under #reflection keeps pulling me back, and the measure of the page forces the argument into sentences instead of bullets.</p><p>- Drafted before the noise of the day - Sharpened the one claim that matters - Left the rest as open questions</p><p>> Keep the chronicle sharp; the rest is decoration. </p>",
+  "words": 195,
+  "mood": "reflective",
+  "tags": [
+   "reflection",
+   "focus"
+  ],
+  "status": "published",
+  "isSample": true,
+  "createdAt": "2026-12-18T09:00:00.000Z",
+  "updatedAt": "2026-12-18T21:00:00.000Z"
+ },
+ "2026-12-15": {
+  "id": "seed-2026-12-15",
+  "title": "Field notes: the telemetry rail",
+  "html": "<p>## Context It started as a marginal note and became a decision worth keeping. The thread under #engineering keeps pulling me back, and the measure of the page forces the argument into sentences instead of bullets.</p><p>- Drafted before the noise of the day - Sharpened the one claim that matters - Left the rest as open questions</p><p>> Keep the chronicle sharp; the rest is decoration. </p>",
+  "words": 276,
+  "mood": "energized",
+  "tags": [
+   "engineering",
+   "design"
+  ],
+  "status": "published",
+  "isSample": true,
+  "createdAt": "2026-12-15T09:00:00.000Z",
+  "updatedAt": "2026-12-15T21:00:00.000Z"
+ },
+ "2026-12-13": {
+  "id": "seed-2026-12-13",
+  "title": "A quiet walk, then back to the desk",
+  "html": "<p>## Context It started as a marginal note and became a decision worth keeping. The thread under #daily-log keeps pulling me back, and the measure of the page forces the argument into sentences instead of bullets.</p><p>- Drafted before the noise of the day - Sharpened the one claim that matters - Left the rest as open questions</p><p>> Keep the chronicle sharp; the rest is decoration. </p>",
+  "words": 289,
+  "mood": "calm",
+  "tags": [
+   "daily-log"
+  ],
+  "status": "published",
+  "isSample": true,
+  "createdAt": "2026-12-13T09:00:00.000Z",
+  "updatedAt": "2026-12-13T21:00:00.000Z"
+ },
+ "2026-12-12": {
+  "id": "seed-2026-12-12",
+  "title": "Stretched thin, and naming it",
+  "html": "<p>## Context It started as a marginal note and became a decision worth keeping. The thread under #reflection keeps pulling me back, and the measure of the page forces the argument into sentences instead of bullets.</p><p>- Drafted before the noise of the day - Sharpened the one claim that matters - Left the rest as open questions</p><p>> Keep the chronicle sharp; the rest is decoration. </p>",
+  "words": 256,
+  "mood": "stretched",
+  "tags": [
+   "reflection",
+   "daily-log"
+  ],
+  "status": "published",
+  "isSample": true,
+  "createdAt": "2026-12-12T09:00:00.000Z",
+  "updatedAt": "2026-12-12T21:00:00.000Z"
+ },
+ "2026-12-10": {
+  "id": "seed-2026-12-10",
+  "title": "What the archive taught me",
+  "html": "<p>## Context It started as a marginal note and became a decision worth keeping. The thread under #writing keeps pulling me back, and the measure of the page forces the argument into sentences instead of bullets.</p><p>- Drafted before the noise of the day - Sharpened the one claim that matters - Left the rest as open questions</p><p>> Keep the chronicle sharp; the rest is decoration. </p>",
+  "words": 265,
+  "mood": "reflective",
+  "tags": [
+   "writing",
+   "archive"
+  ],
+  "status": "published",
+  "isSample": true,
+  "createdAt": "2026-12-10T09:00:00.000Z",
+  "updatedAt": "2026-12-10T21:00:00.000Z"
+ }
+}
